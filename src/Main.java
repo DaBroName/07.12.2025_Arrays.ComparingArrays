@@ -24,61 +24,50 @@ public class Main {
         System.out.println("Задание 2");
         int[] inputArray2 = {80000, 85400, 120000, 73000, 87000};
         double[] outputArray2 = new double[inputArray2.length];
-        for (int i = 0; i < inputArray2.length; i++) {
-            outputArray2[i] = inputArray2[i] * 0.13;
+        int index = 0;
+        for (int value : inputArray2) {
+            outputArray2[index] = value * 0.13;
+            index++;
         }
-        System.out.print("inputArray2: ");
-        for (int arr : inputArray2) {
-            System.out.printf(arr + " ");
-        }
-        System.out.println(" ");
-        System.out.print("outputArray2: ");
-        for (double arr : outputArray2) {
-            System.out.printf(arr + " ");
-        }
-        System.out.println(" ");
+        System.out.println("inputArray2: " + Arrays.toString(inputArray2));
+        System.out.println("outputArray2: " + Arrays.toString(outputArray2));
 
         System.out.println("Задание 3");
         int[] inputArray3 = {7800, 6000, 4000, 5000, 6000};
         boolean[] outputArray3 = new boolean[inputArray3.length];
-        for (int i = 0; i < inputArray3.length; i++) {
-            outputArray3[i] = inputArray3[i] > 5000;
+        int index1 = 0;
+        for (int value : inputArray3) {
+            outputArray3[index1] = value > 5000;
+            index1++;
         }
         System.out.println("inputArray3: " + Arrays.toString(inputArray3));
         System.out.println("outputArray3: " + Arrays.toString(outputArray3));
 
         System.out.println("Задание 4");
         int[] inputArray4 = {1500, 3000, -500, 2300, 2100};
-        boolean outputArray4 = true;
-
+        boolean[] outputArray4 = new boolean[1];
+        outputArray4[0] = true;
         // просрочка
         for (int balance : inputArray4) {
             if (balance < 0) {
-                outputArray4 = false;
+                outputArray4[0] = false;
                 break; // Прекращаем проверку при первом отрицательном значении
             }
         }
-        System.out.print("inputArray4: ");
-
-        for (int i = 0; i < inputArray4.length; i++) {
-            System.out.print(inputArray4[i]);
-            if (i < inputArray4.length - 1) {
-                System.out.print(", ");
-            }
-        }
-        System.out.println(" ");
-        System.out.println("outputArray4: " + outputArray4);
+        System.out.println("inputArray4: " + Arrays.toString(inputArray4));
+        System.out.println("outputArray4: " + Arrays.toString(outputArray4));
 
         System.out.println("Задание 5");
-
-        int[] inputArray5 = {2000000, -50000, 0, 3100000, -110000};
-        int outputArray5 = 0;
+        int[] inputArray5 = {2000000, -50000, 0, 3100000, -110000}; // входной массив с прибылью
+        int count = 0;
+        // количество месяцев с прибылью
         for (int r : inputArray5) {
             if (r > 0) {
-                outputArray5++;
+                count++;
             }
         }
+        int[] outputArray5 = {count};
         System.out.println("inputArray5: " + Arrays.toString(inputArray5));
-        System.out.println("outputArray5: " + outputArray5);
+        System.out.println("outputArray5: " +  Arrays.toString(outputArray5));
     }
 }
